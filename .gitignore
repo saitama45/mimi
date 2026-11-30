@@ -12,7 +12,8 @@ npm-debug.log
 yarn-error.log
 .env
 .phpunit.result.cache
-*.aspx.resx
+# (*.aspx.resx used to be ignored here, but mimi.vbproj embeds them, so the
+#  GitHub Actions build needs them committed. They hold only designer settings.)
 
 # Generated per-machine IIS Express config (see run-app.ps1)
 /.iisexpress

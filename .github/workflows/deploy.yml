@@ -1,0 +1,46 @@
+name: Deploy to production
+
+# Every push to master builds the site and deploys it to the hosting with Web Deploy.
+# A deploy restarts the site and signs everyone out: push outside store hours.
+# Database changes (db/*.sql) are NOT run here; run them on production first.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   WEBDEPLOY_URL       https://<server>:8172/MsDeploy.axd?site=<site name>
+#   WEBDEPLOY_SITE      the site name
+#   WEBDEPLOY_USERNAME  the Web Deploy user
+#   WEBDEPLOY_PASSWORD  the Web Deploy password
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys against the server at the same time.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and assemble the release
+        shell: pwsh
+        run: .github/scripts/build-release.ps1 -OutDir "$env:RUNNER_TEMP\release"
+
+      - name: Deploy with Web Deploy
+        shell: pwsh
+        env:
+          WEBDEPLOY_URL: ${{ secrets.WEBDEPLOY_URL }}
+          WEBDEPLOY_SITE: ${{ secrets.WEBDEPLOY_SITE }}
+          WEBDEPLOY_USERNAME: ${{ secrets.WEBDEPLOY_USERNAME }}
+          WEBDEPLOY_PASSWORD: ${{ secrets.WEBDEPLOY_PASSWORD }}
+        run: .github/scripts/deploy.ps1 -Release "$env:RUNNER_TEMP\release"

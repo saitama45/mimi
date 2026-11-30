@@ -1,0 +1,45 @@
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+/.idea
+/.vscode
+/.vagrant
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.env
+.phpunit.result.cache
+*.aspx.resx
+
+# Generated per-machine IIS Express config (see run-app.ps1)
+/.iisexpress
+
+# ---------------------------------------------------------------------------
+# Never commit: this repository is PUBLIC.
+# ---------------------------------------------------------------------------
+# Connection strings with passwords. The server keeps its own Web.config and the
+# deploy never touches it; Web.config.example shows the shape for a new machine.
+/Web.config
+bin/*.dll.config
+# Database backups (client data)
+*.bak
+# Pages with an email password written into the code. They stay on this machine
+# and on the server; the deploy never overwrites them.
+/checkout.aspx
+/inv_dritems_list - Copy.aspx
+# Uploaded e-signatures
+/Files/ESign/
+
+# Build output: GitHub Actions builds it fresh on every deploy
+obj/
+bin/mimi.dll
+bin/mimi.pdb
+bin/mimi.xml
+
+# Visual Studio per-user state
+/.vs/
+*.suo
+*.user

@@ -209,6 +209,24 @@ Public Class inv_pos_dtl
     Private Sub Page_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) _
     Handles MyBase.Load
 
+        'A barcode scan is posted here by AJAX (Mode=Barcode, see the
+        'btnSaveBarcodeItem handler in the .aspx). The browser ignores the
+        'response and then reloads this sale as a GET, which renders the page
+        'anyway. So save the item and stop: rendering the whole page for this
+        'request too - side menu, notification bell, header and grid - only
+        'for the browser to throw it away doubled the work of every scan.
+        'The reply is the save result, visible in the browser's dev tools.
+        If Not Page.IsPostBack AndAlso Request("Mode") = "Barcode" Then
+            Dim strResult As String = ValidateBarcodeInput()
+            If strResult = "ok" Then
+                strResult = SaveBarcodeInput()
+            End If
+
+            Response.ContentType = "text/plain"
+            Response.Write(strResult)
+            Response.End()
+        End If
+
         Sys_Class.DisplaySideBarMenu(lblUser, _
                                     lblUserTab, _
                                     lblCompanyName, _
@@ -259,82 +277,66 @@ Public Class inv_pos_dtl
                                     tblNotif)
 
         If Not Page.IsPostBack Then
-            If Request("Mode") = "Barcode" Then
-                btnSaveBarcodeItemClick()
+            DisplayHeader()
+            GridBind()
 
-                DisplayHeader()
-                GridBind()
+            If lblStatus.Text = "DELIVERED" And lblBalance.Text = "0.00" Then
+                btnAddImg.Enabled = False
+                btnPayImg.Enabled = False
+                btnCustomerImg.Enabled = False
+                btnNewRecordImg.Enabled = True
+
             Else
-                DisplayHeader()
-                GridBind()
+                btnAddImg.Enabled = True
 
-                If lblStatus.Text = "DELIVERED" And lblBalance.Text = "0.00" Then
-                    btnAddImg.Enabled = False
+                If lblTotalItems.Text = "0" Then
                     btnPayImg.Enabled = False
-                    btnCustomerImg.Enabled = False
-                    btnNewRecordImg.Enabled = True
-
                 Else
-                    btnAddImg.Enabled = True
-
-                    If lblTotalItems.Text = "0" Then
-                        btnPayImg.Enabled = False
-                    Else
-                        btnPayImg.Enabled = True
-                    End If
-
-                    btnCustomerImg.Enabled = True
-                    btnNewRecordImg.Enabled = False
-
+                    btnPayImg.Enabled = True
                 End If
 
-                If lblStatus.Text = "DELIVERED" Then
-                    btnVoidImg.Enabled = True
-                Else
-                    btnVoidImg.Enabled = False
-                End If
+                btnCustomerImg.Enabled = True
+                btnNewRecordImg.Enabled = False
 
-                'is this module in the list of accessable menus?
-                If Session("Sys_AccessList").indexof(strSubMenuName.ToLower & "_access") < 0 Then
-                    'go somewhere
-                    Response.Redirect("sys_errorpage")
-                End If
+            End If
 
-                'is the user allowed to add record?
-                If Session("Sys_AccessList").indexof(strSubMenuName.ToLower & "_add") < 0 Then
-                    'disable the add button
-                    btnVoidImg.Visible = False
-                End If
+            'is this module in the list of accessable menus?
+            If Session("Sys_AccessList").indexof(strSubMenuName.ToLower & "_access") < 0 Then
+                'go somewhere
+                Response.Redirect("sys_errorpage")
+            End If
 
-                'Arriving from the redirect that follows a successful payment:
-                'restore the button states btnSave2_Click used to set directly.
-                If Request("afterpay") = "1" Then
-                    btnCustomerImg.Enabled = False
-                    btnNewRecordImg.Enabled = True
-                    btnVoidImg.Enabled = True
-                End If
+            'Arriving from the redirect that follows a successful payment:
+            'restore the button states btnSave2_Click used to set directly.
+            '(Void is left to SetVoidButton: every payment makes the sale
+            'DELIVERED, so the status rule already enables it.)
+            If Request("afterpay") = "1" Then
+                btnCustomerImg.Enabled = False
+                btnNewRecordImg.Enabled = True
+            End If
 
-                'Arriving from the redirect that follows a successful Add: reopen
-                'the form and restore the warehouse, so adding item after item
-                'feels the same as before while each save stays a plain GET.
-                If Request("addpanel") = "1" Then
-                    OpenAddPanel()
+            'Arriving from the redirect that follows a successful Add: reopen
+            'the form and restore the warehouse, so adding item after item
+            'feels the same as before while each save stays a plain GET.
+            If Request("addpanel") = "1" Then
+                OpenAddPanel()
 
-                    Dim strAddWhse As String = Request("addwhse")
-                    If strAddWhse <> "" Then
-                        Dim liWhse As ListItem = ddlWarehouse.Items.FindByValue(strAddWhse)
-                        If Not liWhse Is Nothing Then
-                            ddlWarehouse.ClearSelection()
-                            liWhse.Selected = True
-                            'same work the ddlWarehouse postback does: load that
-                            'warehouse's items and its stock-on-hand figures
-                            Refresh_Items()
-                            Refresh_CurrentSOH()
-                        End If
+                Dim strAddWhse As String = Request("addwhse")
+                If strAddWhse <> "" Then
+                    Dim liWhse As ListItem = ddlWarehouse.Items.FindByValue(strAddWhse)
+                    If Not liWhse Is Nothing Then
+                        ddlWarehouse.ClearSelection()
+                        liWhse.Selected = True
+                        'same work the ddlWarehouse postback does: load that
+                        'warehouse's items and its stock-on-hand figures
+                        Refresh_Items()
+                        Refresh_CurrentSOH()
                     End If
                 End If
             End If
 
+            'every normal (non-barcode) load of the page
+            SetVoidButton()
 
         End If
 
@@ -1209,42 +1211,6 @@ Public Class inv_pos_dtl
         End Try
 
     End Function
-    Private Function btnSaveBarcodeItemClick()
-
-        'validate the inputs vs. table records
-        Dim strValidateInput As String = ValidateBarcodeInput()
-
-        'is the validation 
-        If strValidateInput = "ok" Then
-            'then save the inputs
-            Dim strSaveInput As String = SaveBarcodeInput()
-
-            'is the saving successfull?
-            If strSaveInput = "ok" Then
-                'notify and clear input boxes
-                panelForm.Visible = False
-                panelCustomer.Visible = False
-                panelGrid.Visible = False
-                panelVoid.Visible = False
-                panelInfo.Visible = False
-                panelSuccess.Visible = False
-
-            Else
-                'notify unsucessful and the reason
-                panelInfo.Visible = True
-                lblValidate.Visible = True
-                lblValidate.Text = strSaveInput
-            End If
-
-        Else
-            'notify user and reason of invalidation
-            panelSuccess.Visible = False
-            panelInfo.Visible = True
-            lblValidate.Visible = True
-            lblValidate.Text = strValidateInput
-        End If
-      
-    End Function
     Private Function ValidateBarcodeInput()
         'used to validate when user adds or edits a record
         'called by btnSave.Click handler
@@ -1957,7 +1923,55 @@ Public Class inv_pos_dtl
         End Try
 
     End Function
+    'Void has its own right: Group Special Access "void" on POS DTL
+    '(Settings > Group Special Access), not the Add right. The button shows only
+    'for a role that has it and works only on a DELIVERED sale. Hiding it is not
+    'enough - a page opened before the right was removed still has it - so both
+    'void clicks check again (VoidRefusal) and Inv_Void_Save checks a third time.
+    Private Sub SetVoidButton()
+        btnVoidImg.Visible = CanVoid()
+        btnVoidImg.Enabled = (lblStatus.Text = "DELIVERED")
+    End Sub
+
+    Private Function CanVoid() As Boolean
+        'Sys_Class rebuilds Sys_AccessList on every request, so this is current.
+        'Compared ignoring case: the Special Access screen takes free text.
+        Dim aAccessList As ArrayList = TryCast(Session("Sys_AccessList"), ArrayList)
+        If aAccessList Is Nothing Then Return False
+
+        Dim strKey As String = strSubMenuName.ToLower & "_void"
+        For Each objItem As Object In aAccessList
+            If String.Equals(Trim(CStr(objItem)), strKey, StringComparison.OrdinalIgnoreCase) Then Return True
+        Next
+        Return False
+    End Function
+
+    'empty when the void may go ahead, otherwise the reason it may not
+    Private Function VoidRefusal() As String
+        If Not CanVoid() Then
+            Return "You are not allowed to void transactions. Ask your administrator for the Void permission."
+        ElseIf lblStatus.Text <> "DELIVERED" Then
+            Return "Only a DELIVERED transaction can be voided."
+        End If
+        Return ""
+    End Function
+
+    Private Sub ShowVoidRefusal(ByVal strReason As String)
+        SetVoidButton()
+        panelVoid.Visible = False
+        panelSuccess.Visible = False
+        panelInfo.Visible = True
+        lblValidate.Visible = True
+        lblValidate.Text = Server.HtmlEncode(strReason)
+    End Sub
+
     Private Sub btnVoidImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnVoidImg.Click
+        Dim strRefusal As String = VoidRefusal()
+        If strRefusal <> "" Then
+            ShowVoidRefusal(strRefusal)
+            Exit Sub
+        End If
+
         panelForm.Visible = False
         panelCustomer.Visible = False
         panelGrid.Visible = False
@@ -1975,6 +1989,12 @@ Public Class inv_pos_dtl
     End Sub
 
     Private Sub btnYes_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnYes.Click
+        Dim strRefusal As String = VoidRefusal()
+        If strRefusal <> "" Then
+            ShowVoidRefusal(strRefusal)
+            Exit Sub
+        End If
+
         Dim strSaveInput As String = SaveVoid()
 
         'is the saving successfull?
@@ -2009,13 +2029,17 @@ Public Class inv_pos_dtl
         objCommand.Parameters.Add("@FormAction", "Void")
         objCommand.Parameters.Add("@id", Request("id"))
         objCommand.Parameters.Add("@Session_fullname", Session("Fullname"))
+        'with these two, Inv_Void_Save checks the "void" right on this menu
+        'and that the sale is DELIVERED (db/pos_void_permission.sql)
+        objCommand.Parameters.AddWithValue("@Session_username", If(Session("username"), ""))
+        objCommand.Parameters.AddWithValue("@Sys_Menu", strSubMenuName)
 
         Try
-            'open the connection and execute the query 
+            'open the connection and execute the query
             objConnection.Open()
             objCommand.ExecuteNonQuery()
 
-            'save to audit trail 
+            'save to audit trail
             Sys_Class.SaveToAuditTrail(Session("username"), _
                                         txtFormAction.Text, _
                                         strSubMenuName, _

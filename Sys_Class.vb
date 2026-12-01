@@ -558,12 +558,13 @@ Public Class Sys_Class
         DataGrid.DataKeyField = strKeyField
         DataGrid.DataBind()
 
-        'close immediately the reader and connection object 
+        'close immediately the reader and connection object. The output
+        'parameters (@outMoreRecords, @outPageNo) are filled in when the
+        'reader closes, so the procedure is not run a second time with
+        'ExecuteNonQuery just to read them - that doubled the database
+        'work of every grid page.
         objReader.Close()
         objConnection.Close()
-        'reopen connection and execute the non query 
-        objConnection.Open()
-        objCommand.ExecuteNonQuery()
 
         ' get the more MoreRecords (as the last column)
         ' from the first item of the grid
@@ -674,12 +675,13 @@ Public Class Sys_Class
         DataGrid.DataKeyField = strKeyField
         DataGrid.DataBind()
 
-        'close immediately the reader and connection object 
+        'close immediately the reader and connection object. The output
+        'parameters (@outMoreRecords, @outPageNo) are filled in when the
+        'reader closes, so the procedure is not run a second time with
+        'ExecuteNonQuery just to read them - that doubled the database
+        'work of every grid page.
         objReader.Close()
         objConnection.Close()
-        'reopen connection and execute the non query 
-        objConnection.Open()
-        objCommand.ExecuteNonQuery()
 
         ' get the more MoreRecords (as the last column)
         ' from the first item of the grid
@@ -789,12 +791,13 @@ Public Class Sys_Class
         DataGrid.DataKeyField = strKeyField
         DataGrid.DataBind()
 
-        'close immediately the reader and connection object 
+        'close immediately the reader and connection object. The output
+        'parameters (@outMoreRecords, @outPageNo) are filled in when the
+        'reader closes, so the procedure is not run a second time with
+        'ExecuteNonQuery just to read them - that doubled the database
+        'work of every grid page.
         objReader.Close()
         objConnection.Close()
-        'reopen connection and execute the non query 
-        objConnection.Open()
-        objCommand.ExecuteNonQuery()
 
         ' get the more MoreRecords (as the last column)
         ' from the first item of the grid
@@ -908,12 +911,13 @@ Public Class Sys_Class
         DataGrid.DataKeyField = strKeyField
         DataGrid.DataBind()
 
-        'close immediately the reader and connection object 
+        'close immediately the reader and connection object. The output
+        'parameters (@outMoreRecords, @outPageNo) are filled in when the
+        'reader closes, so the procedure is not run a second time with
+        'ExecuteNonQuery just to read them - that doubled the database
+        'work of every grid page.
         objReader.Close()
         objConnection.Close()
-        'reopen connection and execute the non query 
-        objConnection.Open()
-        objCommand.ExecuteNonQuery()
 
         ' get the more MoreRecords (as the last column)
         ' from the first item of the grid
@@ -1027,12 +1031,13 @@ Public Class Sys_Class
         DataGrid.DataKeyField = strKeyField
         DataGrid.DataBind()
 
-        'close immediately the reader and connection object 
+        'close immediately the reader and connection object. The output
+        'parameters (@outMoreRecords, @outPageNo) are filled in when the
+        'reader closes, so the procedure is not run a second time with
+        'ExecuteNonQuery just to read them - that doubled the database
+        'work of every grid page.
         objReader.Close()
         objConnection.Close()
-        'reopen connection and execute the non query 
-        objConnection.Open()
-        objCommand.ExecuteNonQuery()
 
         ' get the more MoreRecords (as the last column)
         ' from the first item of the grid

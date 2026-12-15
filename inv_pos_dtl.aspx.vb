@@ -985,18 +985,19 @@ Public Class inv_pos_dtl
         End If
 
         Dim objReader As SqlDataReader = objCommand.ExecuteReader
-        objReader.Read()
 
-        lblSerial.Text = Trim(objReader("serial"))
-
-        If IsDBNull(Trim(objReader("serial"))) Then
-
-            panel1.Visible = True
-            panel2.Visible = False
+        'No row comes back for an item that has no stock record: a barcode
+        'scanned when this warehouse had no stock left is saved with
+        'DR_Items.itemdtl_id = null. Reading the row anyway threw an error, and
+        'the user was sent out of the sale when trying to remove that item.
+        If objReader.Read() Then
+            lblSerial.Text = Trim(objReader("serial"))
         Else
-            panel1.Visible = False
-            panel2.Visible = True
+            lblSerial.Text = ""
         End If
+
+        panel1.Visible = False
+        panel2.Visible = True
 
         objReader.Close()
         objConnection.Close()
@@ -1634,7 +1635,21 @@ Public Class inv_pos_dtl
         Dim objReader As SqlDataReader = objCommand.ExecuteReader
 
         'read and fill the boxes
-        objReader.Read()
+        If Not objReader.Read() Then
+            'this page is out of date: the item was already removed elsewhere
+            objReader.Close()
+            objConnection.Close()
+
+            DataGrid.SelectedIndex = -1
+            GridBind()
+            DisplayHeader()
+
+            panelForm.Visible = False
+            panelInfo.Visible = True
+            lblValidate.Visible = True
+            lblValidate.Text = "This item was already removed from the sale."
+            Exit Sub
+        End If
 
         lblID.Text = Trim(objReader("id"))
 
@@ -1648,6 +1663,7 @@ Public Class inv_pos_dtl
         txtDiscount.Enabled = False
 
         Dim strRawMats As String = objReader("itemdtl_id")
+        Dim strItemName As String = objReader("rm_name").ToString()
         Dim strWarehouse = Trim(objReader("warehouse"))
         Dim strSalesPerson = Trim(objReader("sales_person"))
 
@@ -1681,7 +1697,14 @@ Public Class inv_pos_dtl
         ddlRawMats.DataBind()
         ddlRawMats.Enabled = False
         objReader.Close()
-        ddlRawMats.SelectedIndex = ddlRawMats.Items.IndexOf(ddlRawMats.Items.FindByValue(strRawMats.ToString))
+
+        'The list has only items that still have stock. When this one is not in
+        'it, add it: a dropdown with nothing selected falls back to its first
+        'entry, so the user was asked to confirm removing a different item.
+        If ddlRawMats.Items.FindByValue(strRawMats) Is Nothing Then
+            ddlRawMats.Items.Insert(0, New ListItem(strItemName, strRawMats))
+        End If
+        ddlRawMats.SelectedIndex = ddlRawMats.Items.IndexOf(ddlRawMats.Items.FindByValue(strRawMats))
 
         objCommand = New SqlCommand("Ref_SalesPersons_Get_droplist", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1717,9 +1740,13 @@ Public Class inv_pos_dtl
         objCommand.Parameters.Add("@Session_username", Session("username"))
 
         Dim objReader As SqlDataReader = objCommand.ExecuteReader
-        objReader.Read()
 
-        lblSRP.Text = Trim(objReader("srp"))
+        'no row for an item without a stock record, see Refresh_Serial
+        If objReader.Read() Then
+            lblSRP.Text = Trim(objReader("srp"))
+        Else
+            lblSRP.Text = 0
+        End If
 
         objReader.Close()
         objConnection.Close()

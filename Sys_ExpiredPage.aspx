@@ -1,4 +1,4 @@
-<%@ Page Language="vb" AutoEventWireup="false" Codebehind="Sys_ExpiredPage.aspx.vb" Inherits="Sys_ExpiredPage" %>
+<%@ Page Language="vb" AutoEventWireup="false" Codebehind="Sys_ExpiredPage.aspx.vb" Inherits="mimi.Sys_ExpiredPage" %>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <HTML>
 	<HEAD>

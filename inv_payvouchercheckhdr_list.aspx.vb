@@ -223,7 +223,7 @@ Public Class inv_payvouchercheckhdr_list
     Sub GridBind()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -250,7 +250,7 @@ Public Class inv_payvouchercheckhdr_list
     End Sub
     Private Sub Refresh_PageTotal()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProcPageCount, objConnection)
@@ -293,7 +293,7 @@ Public Class inv_payvouchercheckhdr_list
     End Sub
     Private Sub Refresh_NextPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -326,7 +326,7 @@ Public Class inv_payvouchercheckhdr_list
     End Sub
     Private Sub Refresh_PrevPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -354,7 +354,7 @@ Public Class inv_payvouchercheckhdr_list
     End Sub
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -391,7 +391,7 @@ Public Class inv_payvouchercheckhdr_list
             panelPaginations.Visible = True
         Else
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -427,7 +427,7 @@ Public Class inv_payvouchercheckhdr_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Get", objConnection)
@@ -581,7 +581,7 @@ Public Class inv_payvouchercheckhdr_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherCheck_Save", objConnection)
@@ -649,7 +649,7 @@ Public Class inv_payvouchercheckhdr_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objconnection As New SqlConnection(ConfigurationSettings.AppSettings("appconn"))
+        Dim objconnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objcommand As New SqlCommand("Inv_PayVoucherCheck_Validate", objconnection)
@@ -863,7 +863,7 @@ Public Class inv_payvouchercheckhdr_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@pv_id", strKeyFieldValue)
@@ -893,7 +893,7 @@ Public Class inv_payvouchercheckhdr_list
         panelInfo.Visible = False
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Get", objConnection)
@@ -945,7 +945,7 @@ Public Class inv_payvouchercheckhdr_list
         panelInfo.Visible = False
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Get", objConnection)

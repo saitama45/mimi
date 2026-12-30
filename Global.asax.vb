@@ -41,6 +41,13 @@ Public Class GlobalApplication
         ' Fires at the beginning of each request
     End Sub
 
+    Sub Application_EndRequest(ByVal sender As Object, ByVal e As EventArgs)
+        ' Fires at the end of each request, also after an unhandled error,
+        ' Response.Redirect or Response.End. Give back any database connection
+        ' the page left open (see Sys_Class.NewConnection).
+        Sys_Class.CloseRequestConnections()
+    End Sub
+
     Sub Application_AuthenticateRequest(ByVal sender As Object, ByVal e As EventArgs)
         ' Fires upon attempting to authenticate the use
     End Sub

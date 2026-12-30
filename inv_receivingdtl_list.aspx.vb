@@ -190,7 +190,7 @@ Public Class inv_receivingdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PRItems_Get", objConnection)
@@ -351,7 +351,7 @@ Public Class inv_receivingdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PRItems_Get", objConnection)
@@ -512,7 +512,7 @@ Public Class inv_receivingdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PRItems_Save", objConnection)
@@ -567,7 +567,7 @@ Public Class inv_receivingdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PRItems_Validate", objConnection)
@@ -812,7 +812,7 @@ Public Class inv_receivingdtl_list
             End If
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand("Inv_PRequests_Get", objConnection)
@@ -1056,7 +1056,7 @@ Public Class inv_receivingdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Receiving_Get", objConnection)
@@ -1137,7 +1137,7 @@ Public Class inv_receivingdtl_list
 
     Private Sub btnPrintImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnPrintImg.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PRItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@pr_id", lblPRID.Text)
@@ -1154,7 +1154,7 @@ Public Class inv_receivingdtl_list
 
     End Sub
     Private Sub btnPrintWOPO_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnPrintWOPO.Click
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PRItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@pr_id", lblPRID.Text)
@@ -1184,7 +1184,7 @@ Public Class inv_receivingdtl_list
         SaveNoVariance = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReceivingNoVariance_Save", objConnection)
@@ -1250,7 +1250,7 @@ Public Class inv_receivingdtl_list
         Dim SaveInput As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_DDLWarehouse_Save", objConnection)
@@ -1345,7 +1345,7 @@ Public Class inv_receivingdtl_list
     End Sub
     Private Sub ReadyAdd()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_VenItems_Get_droplist", objConnection)
@@ -1395,7 +1395,7 @@ Public Class inv_receivingdtl_list
         Refresh_Cost()
     End Sub
     Private Sub Refresh_Cost()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Ref_Items_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1435,7 +1435,7 @@ Public Class inv_receivingdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReceivedItems_Get", objConnection)
@@ -1595,7 +1595,7 @@ Public Class inv_receivingdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReceivedItems_Get", objConnection)
@@ -1826,7 +1826,7 @@ Public Class inv_receivingdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Receiving_Validate", objConnection)
@@ -1858,7 +1858,7 @@ Public Class inv_receivingdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReceivingSupplier_Save", objConnection)
@@ -1932,7 +1932,7 @@ Public Class inv_receivingdtl_list
     End Sub
     Private Sub Refresh_RecentPO()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Ref_VenItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1971,7 +1971,7 @@ Public Class inv_receivingdtl_list
     End Sub
 
     Private Sub btnCompleted_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCompleted.Click
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_ReceivingSupplier_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

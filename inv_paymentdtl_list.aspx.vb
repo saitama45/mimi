@@ -183,7 +183,7 @@ Public Class inv_paymentdtl_list
     Private Sub ReadyAdd()
 
         ClearInputs()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Bank_Get_Droplist", objConnection)
@@ -226,7 +226,7 @@ Public Class inv_paymentdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Get", objConnection)
@@ -491,7 +491,7 @@ Public Class inv_paymentdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Get", objConnection)
@@ -638,7 +638,7 @@ Public Class inv_paymentdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Save", objConnection)
@@ -738,7 +738,7 @@ Public Class inv_paymentdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Validate", objConnection)
@@ -794,7 +794,7 @@ Public Class inv_paymentdtl_list
 
         ' Check if the Issuances record is closed
         Dim isClosed As Boolean = False
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim checkCommand As New SqlCommand("SELECT is_closed FROM Issuances WHERE id = @iss_id", objConnection)
         checkCommand.Parameters.Add("@iss_id", SqlDbType.VarChar).Value = lblISSID.Text
@@ -975,7 +975,7 @@ Public Class inv_paymentdtl_list
 
             ' Check if the Issuances record is closed
             Dim isClosed As Boolean = False
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
             Dim checkCommand As New SqlCommand("SELECT is_closed FROM Issuances WHERE id = @iss_id", objConnection)
             checkCommand.Parameters.Add("@iss_id", SqlDbType.VarChar).Value = lblISSID.Text
@@ -1330,7 +1330,7 @@ Public Class inv_paymentdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
@@ -1391,7 +1391,7 @@ Public Class inv_paymentdtl_list
 
     Private Sub btnPrintImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnPrintImg.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@iss_id", lblISSID.Text)
@@ -1521,7 +1521,7 @@ Public Class inv_paymentdtl_list
     End Sub
 
     Private Sub CloseTransaction()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Try

@@ -133,7 +133,7 @@ Public Class sys_Special_Access_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Special_Access_Get", objConnection)
@@ -195,7 +195,7 @@ Public Class sys_Special_Access_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Special_Access_Get", objConnection)
@@ -268,7 +268,7 @@ Public Class sys_Special_Access_list
         panelInfo.Visible = False
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         'get the list of groups
@@ -304,7 +304,7 @@ Public Class sys_Special_Access_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Special_Access_Validate", objConnection)
@@ -340,7 +340,7 @@ Public Class sys_Special_Access_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Special_Access_Save", objConnection)

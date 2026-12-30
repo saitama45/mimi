@@ -215,7 +215,7 @@ Handles MyBase.Load
 
     Sub GridBind()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -242,7 +242,7 @@ Handles MyBase.Load
     End Sub
     Private Sub Refresh_PageTotal()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProcPageCount, objConnection)
@@ -285,7 +285,7 @@ Handles MyBase.Load
     End Sub
     Private Sub Refresh_NextPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -318,7 +318,7 @@ Handles MyBase.Load
     End Sub
     Private Sub Refresh_PrevPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -346,7 +346,7 @@ Handles MyBase.Load
     End Sub
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -383,7 +383,7 @@ Handles MyBase.Load
             panelPaginations.Visible = True
         Else
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -456,7 +456,7 @@ Handles MyBase.Load
                 'Upload and save the File.
                 FileUploadSO.PostedFile.SaveAs(csvPath)
 
-                Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+                Dim objConnection As SqlConnection = Sys_Class.NewConnection()
                 Dim objCommand As New SqlCommand("upl_ImportARCSV", objConnection)
                 objCommand.CommandType = CommandType.StoredProcedure
 
@@ -552,7 +552,7 @@ Handles MyBase.Load
         ValidateUpload = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ARUpload_Validate", objConnection)
@@ -582,7 +582,7 @@ Handles MyBase.Load
         SaveUpload = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ARUpload_Save", objConnection)

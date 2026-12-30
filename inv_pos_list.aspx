@@ -306,6 +306,20 @@
 				dropdownCssClass: 'w3-pale-blue',
 				selectionCssClass: 'w3-pale-blue'								
 			});
+
+			// One click on New Record makes one new sale. A second click while the
+			// first is still loading used to create a second, empty sale; it is
+			// now ignored here, and the server catches it too
+			// (This_Class.POS_BlankNewSale).
+			var newSaleInFlight = false;
+			$("#btnAddRecord").on("click", function () {
+				if (newSaleInFlight) { return false; }
+				newSaleInFlight = true;
+			});
+			// Back to this page from the browser cache: allow New Record again.
+			$(window).on("pageshow", function (e) {
+				if (e.originalEvent && e.originalEvent.persisted) { newSaleInFlight = false; }
+			});
 		</script>
 	</body>
 </HTML>

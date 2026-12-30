@@ -172,7 +172,7 @@ Public Class inv_porequestsdtl_list
     End Sub
     Private Sub ReadyAdd()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_ItemsCompany_Get_droplist", objConnection)
@@ -260,7 +260,7 @@ Public Class inv_porequestsdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_Get", objConnection)
@@ -368,7 +368,7 @@ Public Class inv_porequestsdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_Get", objConnection)
@@ -474,7 +474,7 @@ Public Class inv_porequestsdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_Save", objConnection)
@@ -544,7 +544,7 @@ Public Class inv_porequestsdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_Validate", objConnection)
@@ -955,7 +955,7 @@ Public Class inv_porequestsdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequests_Get", objConnection)
@@ -1024,7 +1024,7 @@ Public Class inv_porequestsdtl_list
 
     Private Sub btnPrintImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnPrintImg.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PORequests_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@id", lblPRID.Text)
@@ -1051,7 +1051,7 @@ Public Class inv_porequestsdtl_list
         Dim SaveInput As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_POReplicate_Save", objConnection)
@@ -1159,7 +1159,7 @@ Public Class inv_porequestsdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequests_Validate", objConnection)
@@ -1192,7 +1192,7 @@ Public Class inv_porequestsdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequests_Save", objConnection)
@@ -1242,7 +1242,7 @@ Public Class inv_porequestsdtl_list
     End Function
 
     Private Sub txtSONo_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSONo.TextChanged
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_PORequests_SONoGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1318,7 +1318,7 @@ Public Class inv_porequestsdtl_list
         panelSuccess.Visible = False
         panelInfo.Visible = False
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_ItemsGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

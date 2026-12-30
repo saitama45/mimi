@@ -51,7 +51,7 @@ Public Class Login
     Private Sub Page_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
         Dim strConn As String = ConfigurationSettings.AppSettings("appConn")
-        objConnection = New SqlConnection(strConn)
+        objConnection = Sys_Class.NewConnection(strConn)
 
         If Not Page.IsPostBack Then
 

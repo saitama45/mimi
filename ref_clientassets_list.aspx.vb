@@ -248,7 +248,7 @@ Public Class ref_clientassets_list
         txtCalEvery.Text = 0
         SetFocus(ddlItemName)
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Assets_Get_droplist", objConnection)
@@ -304,7 +304,7 @@ Public Class ref_clientassets_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ClientAssets_Get", objConnection)
@@ -372,7 +372,7 @@ Public Class ref_clientassets_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ClientAssets_Validate", objConnection)
@@ -404,7 +404,7 @@ Public Class ref_clientassets_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ClientAssets_Save", objConnection)
@@ -601,7 +601,7 @@ Public Class ref_clientassets_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Clients_Get", objConnection)

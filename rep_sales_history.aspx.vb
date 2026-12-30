@@ -211,7 +211,7 @@ Public Class rep_sales_history
             lstItem.Visible = True
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Main Client
@@ -306,7 +306,7 @@ Public Class rep_sales_history
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand
 
@@ -533,7 +533,7 @@ Public Class rep_sales_history
         Next
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand
 

@@ -162,7 +162,7 @@ Public Class sys_references
     End Sub
 
     Private Sub LoadReferences()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("sys_references_get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

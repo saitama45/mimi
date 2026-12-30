@@ -236,7 +236,7 @@ Public Class inv_returnitems_list
         txtQty.Text = 0
         txtQty.Enabled = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_WarehouseItemDTL_Get_droplist", objConnection)
@@ -274,7 +274,7 @@ Public Class inv_returnitems_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReturnItems_Get", objConnection)
@@ -373,7 +373,7 @@ Public Class inv_returnitems_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReturnItems_Get", objConnection)
@@ -426,7 +426,7 @@ Public Class inv_returnitems_list
 
     End Sub
     Private Sub Refresh_Serial()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_IsNullSerial_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -464,7 +464,7 @@ Public Class inv_returnitems_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReturnItems_Save", objConnection)
@@ -518,7 +518,7 @@ Public Class inv_returnitems_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ReturnItems_Validate", objConnection)
@@ -1052,7 +1052,7 @@ Public Class inv_returnitems_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
@@ -1149,7 +1149,7 @@ Public Class inv_returnitems_list
 
     Private Sub btnPrintImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnPrintImg.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_ReturnItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@dr_code", lblRefNo.Text)
@@ -1207,7 +1207,7 @@ Public Class inv_returnitems_list
     '    SetFocus(ddlRawMats)
     'End Sub
     Private Sub Refresh_CurrentSOH()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_RemainingSOH2_Get", objConnection)
@@ -1281,7 +1281,7 @@ Public Class inv_returnitems_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Returns_Validate", objConnection)
@@ -1314,7 +1314,7 @@ Public Class inv_returnitems_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Returns_Save", objConnection)
@@ -1396,7 +1396,7 @@ Public Class inv_returnitems_list
     Private Sub Refresh_Destination()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)

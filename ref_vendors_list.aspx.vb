@@ -235,7 +235,7 @@ Public Class ref_vendors_list
     Sub GridBind()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -262,7 +262,7 @@ Public Class ref_vendors_list
     End Sub
     Private Sub Refresh_PageTotal()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProcPageCount, objConnection)
@@ -305,7 +305,7 @@ Public Class ref_vendors_list
     End Sub
     Private Sub Refresh_NextPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -338,7 +338,7 @@ Public Class ref_vendors_list
     End Sub
     Private Sub Refresh_PrevPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -366,7 +366,7 @@ Public Class ref_vendors_list
     End Sub
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -403,7 +403,7 @@ Public Class ref_vendors_list
             panelPaginations.Visible = True
         Else
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -500,7 +500,7 @@ Public Class ref_vendors_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Vendors_Get", objConnection)
@@ -605,7 +605,7 @@ Public Class ref_vendors_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Vendors_Get", objConnection)
@@ -707,7 +707,7 @@ Public Class ref_vendors_list
         'removes settings of readonly textboxes - usually set by ReadyEdit()
         'perform any housekeeping here
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_City_Get_Droplist", objConnection)
@@ -865,7 +865,7 @@ Public Class ref_vendors_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Vendors_Validate", objConnection)
@@ -907,7 +907,7 @@ Public Class ref_vendors_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Vendors_Save", objConnection)
@@ -980,7 +980,7 @@ Public Class ref_vendors_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Vendors_Get", objConnection)
@@ -1039,7 +1039,7 @@ Public Class ref_vendors_list
                 'Upload and save the File.
                 FileUploadSO.PostedFile.SaveAs(csvPath)
 
-                Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+                Dim objConnection As SqlConnection = Sys_Class.NewConnection()
                 Dim objCommand As New SqlCommand("upl_ImportVendorsCSV", objConnection)
                 objCommand.CommandType = CommandType.StoredProcedure
 
@@ -1135,7 +1135,7 @@ Public Class ref_vendors_list
         ValidateUpload = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_VendorUpload_Validate", objConnection)
@@ -1165,7 +1165,7 @@ Public Class ref_vendors_list
         SaveUpload = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_VendorUpload_Save", objConnection)

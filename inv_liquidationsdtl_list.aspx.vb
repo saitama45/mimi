@@ -203,7 +203,7 @@ Public Class inv_liquidationsdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_LiquidationsDTL_Get", objConnection)
@@ -252,7 +252,7 @@ Public Class inv_liquidationsdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_LiquidationsDTL_Get", objConnection)
@@ -299,7 +299,7 @@ Public Class inv_liquidationsdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_LiquidationsDTL_Save", objConnection)
@@ -356,7 +356,7 @@ Public Class inv_liquidationsdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_LiquidationsDTL_Validate", objConnection)
@@ -785,7 +785,7 @@ Public Class inv_liquidationsdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Requisitions_Get", objConnection)
@@ -941,7 +941,7 @@ Public Class inv_liquidationsdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Liquidations_Validate", objConnection)
@@ -974,7 +974,7 @@ Public Class inv_liquidationsdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Liquidations_Save", objConnection)
@@ -1042,7 +1042,7 @@ Public Class inv_liquidationsdtl_list
 
     Private Sub txtVoucherNo_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtVoucherNo.TextChanged
        
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_Liquidations_CVAmountGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1070,7 +1070,7 @@ Public Class inv_liquidationsdtl_list
 
     Private Sub btnCompleted_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCompleted.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_Liquidations_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

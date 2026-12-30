@@ -205,7 +205,7 @@ Public Class rep_soa
             panelAccountName.Visible = True
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'The lstCategories control does not exist in the new HTML, this code is now non-functional.
@@ -252,7 +252,7 @@ Public Class rep_soa
     Private Sub btnGenerate_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnGenerate.Click
 
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -338,7 +338,7 @@ Public Class rep_soa
 
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

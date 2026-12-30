@@ -207,7 +207,7 @@ Public Class inv_requisitions_list
     Sub GridBind()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -234,7 +234,7 @@ Public Class inv_requisitions_list
     End Sub
     Private Sub Refresh_PageTotal()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProcPageCount, objConnection)
@@ -277,7 +277,7 @@ Public Class inv_requisitions_list
     End Sub
     Private Sub Refresh_NextPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -310,7 +310,7 @@ Public Class inv_requisitions_list
     End Sub
     Private Sub Refresh_PrevPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -338,7 +338,7 @@ Public Class inv_requisitions_list
     End Sub
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -375,7 +375,7 @@ Public Class inv_requisitions_list
             panelPaginations.Visible = True
         Else
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -457,7 +457,7 @@ Public Class inv_requisitions_list
         DataGrid.SelectedIndex = -1
         GridBind()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Company_Get_droplist", objConnection)
@@ -496,7 +496,7 @@ Public Class inv_requisitions_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Requisitions_Save", objConnection)
@@ -563,7 +563,7 @@ Public Class inv_requisitions_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Requisitions_Validate", objConnection)
@@ -659,7 +659,7 @@ Public Class inv_requisitions_list
     End Sub
 
     Private Sub txtSONo_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSONo.TextChanged
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_Requisitions_SONoGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

@@ -190,7 +190,7 @@ Public Class inv_procurementdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ProcurementDTL_Get", objConnection)
@@ -334,7 +334,7 @@ Public Class inv_procurementdtl_list
         panelSuccess.Visible = False
         panelInfo.Visible = False
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_ItemsGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -358,7 +358,7 @@ Public Class inv_procurementdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ProcurementDTL_Save", objConnection)
@@ -453,7 +453,7 @@ Public Class inv_procurementdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequestsDTL_Validate", objConnection)
@@ -851,7 +851,7 @@ Public Class inv_procurementdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Procurement_Get", objConnection)
@@ -1042,7 +1042,7 @@ Public Class inv_procurementdtl_list
 
     Private Sub btnPrintImg_Click(ByVal sender As Object, ByVal e As System.Web.UI.ImageClickEventArgs) Handles btnPrintImg.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Inv_PRItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@pr_id", lblPRID.Text)
@@ -1069,7 +1069,7 @@ Public Class inv_procurementdtl_list
         Dim SaveInput As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_POReplicate_Save", objConnection)
@@ -1177,7 +1177,7 @@ Public Class inv_procurementdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PORequests_Validate", objConnection)
@@ -1210,7 +1210,7 @@ Public Class inv_procurementdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Procurement_Save", objConnection)
@@ -1454,7 +1454,7 @@ Public Class inv_procurementdtl_list
         lblSelectedVendor.Text = 1
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupA_Validate", objConnection)
@@ -1490,7 +1490,7 @@ Public Class inv_procurementdtl_list
 
         SaveCreatePOSupA = "ok"
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupA_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1576,7 +1576,7 @@ Public Class inv_procurementdtl_list
         lblSelectedVendor.Text = 2
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupB_Validate", objConnection)
@@ -1612,7 +1612,7 @@ Public Class inv_procurementdtl_list
 
         SaveCreatePOSupB = "ok"
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupB_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1697,7 +1697,7 @@ Public Class inv_procurementdtl_list
         lblSelectedVendor.Text = 3
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupC_Validate", objConnection)
@@ -1733,7 +1733,7 @@ Public Class inv_procurementdtl_list
 
         SaveCreatePOSupC = "ok"
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCreatePOSupC_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1793,7 +1793,7 @@ Public Class inv_procurementdtl_list
     End Sub
 
     Private Sub btnCompleted_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCompleted.Click
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_ProcurementDTLCompleted_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

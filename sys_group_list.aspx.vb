@@ -152,7 +152,7 @@ Public Class sys_group_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Get", objConnection)
@@ -189,7 +189,7 @@ Public Class sys_group_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Get", objConnection)
@@ -225,7 +225,7 @@ Public Class sys_group_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Save", objConnection)
@@ -276,7 +276,7 @@ Public Class sys_group_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Validate", objConnection)
@@ -808,7 +808,7 @@ Public Class sys_group_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Get", objConnection)
@@ -895,7 +895,7 @@ Public Class sys_group_list
         SaveMenu = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Access_Save", objConnection)
@@ -1022,7 +1022,7 @@ Public Class sys_group_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Group_Get", objConnection)
@@ -1064,7 +1064,7 @@ Public Class sys_group_list
         For i = 0 To (cblAccount.Items.Count - 1)
             If cblAccount.Items(i).Selected Then
                 'the connection 
-                Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+                Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
                 'the stored procedure and parameters
                 Dim objCommand As New SqlCommand("Sys_Account_Access_Validate", objConnection)
@@ -1101,7 +1101,7 @@ Public Class sys_group_list
         SaveAccount = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_Account_Access_Save", objConnection)
@@ -1160,7 +1160,7 @@ Public Class sys_group_list
     Private Sub Refresh_Outlet()
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         'the stored procedure and parameters

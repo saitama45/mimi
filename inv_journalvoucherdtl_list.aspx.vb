@@ -201,7 +201,7 @@ Public Class inv_journalvoucherdtl_list
     
     Private Sub ReadyAdd()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)
@@ -260,7 +260,7 @@ Public Class inv_journalvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
@@ -332,7 +332,7 @@ Public Class inv_journalvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
@@ -403,7 +403,7 @@ Public Class inv_journalvoucherdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Save", objConnection)
@@ -457,7 +457,7 @@ Public Class inv_journalvoucherdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Validate", objConnection)
@@ -935,7 +935,7 @@ Public Class inv_journalvoucherdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Get", objConnection)
@@ -1036,7 +1036,7 @@ Public Class inv_journalvoucherdtl_list
             Response.Write("<script language=""javascript"">alert('Cannot Proceed! This voucher is not yet balance!');</script>")
 
         Else
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.Parameters.Add("@pv_id", lblPVID.Text)
@@ -1114,7 +1114,7 @@ Public Class inv_journalvoucherdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_JournalVoucher_Validate", objConnection)
@@ -1150,7 +1150,7 @@ Public Class inv_journalvoucherdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_JournalVoucher_Save", objConnection)
@@ -1220,7 +1220,7 @@ Public Class inv_journalvoucherdtl_list
         Dim SaveInput As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_JournalVoucherReplicate_Save", objConnection)
@@ -1267,7 +1267,7 @@ Public Class inv_journalvoucherdtl_list
 
     Private Sub chbIsCustomer_CheckedChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles chbIsCustomer.CheckedChanged
         If chbIsCustomer.Checked = True Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)
@@ -1287,7 +1287,7 @@ Public Class inv_journalvoucherdtl_list
 
             objConnection.Close()
         Else
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)

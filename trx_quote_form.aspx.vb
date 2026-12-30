@@ -107,7 +107,7 @@ Public Class trx_quote_form
             btnARPost.Attributes("onclick") = "return confirm('Do you want to Post this Invoice for AR?');"
             btnUnpostCancel.Attributes("onclick") = "return confirm('Do you want to UnPost Cancellation of this Invoice?');"
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

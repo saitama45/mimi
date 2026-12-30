@@ -51,7 +51,7 @@ Public Class aLoadCustomerItemGrid
     End Sub
 
     Private Function GenerateHtmlContent()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_ClientsItem_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

@@ -56,7 +56,7 @@ Public Class track_order
 
         panelTimeline.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsShipping_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

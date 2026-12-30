@@ -93,7 +93,7 @@ Public Class trx_pr_preview
             '    Response.Redirect("sys_errorpage")
             'End If            
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_PRequests_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

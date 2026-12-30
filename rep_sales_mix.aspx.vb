@@ -200,7 +200,7 @@ Public Class rep_sales_mix
             calDateTo.SelectedDate = Now
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Categories
@@ -378,7 +378,7 @@ Public Class rep_sales_mix
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As SqlCommand = GetCommandBySelectedValue(objConnection)
 
         If Not objCommand Is Nothing Then
@@ -446,7 +446,7 @@ Public Class rep_sales_mix
 
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As SqlCommand = GetCommandBySelectedValue(objConnection)
 
         If Not objCommand Is Nothing Then

@@ -93,7 +93,7 @@ Public Class sys_home
             '' set SMTP user password
             'myMail.Fields(("http://schemas.microsoft.com/cdo/configuration/sendpassword")) = "myPassword"
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand("Web_ItemsPromo_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure

@@ -193,7 +193,7 @@ Public Class rep_projectprofitability
             calDateTo.SelectedDate = Date.UtcNow.AddHours(8).ToShortDateString()
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Main Client
@@ -245,7 +245,7 @@ Public Class rep_projectprofitability
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -322,7 +322,7 @@ Public Class rep_projectprofitability
         Next
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

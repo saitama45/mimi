@@ -57,7 +57,7 @@ Public Class trx_fullhistory
 
             dgList.SelectedIndex = -1
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Sys_Audit_Search", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.Parameters.Add("@mode", Request("mode"))

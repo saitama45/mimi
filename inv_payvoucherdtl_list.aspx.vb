@@ -221,7 +221,7 @@ Public Class inv_payvoucherdtl_list
     End Sub
     Private Sub ReadyAdd()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)
@@ -253,7 +253,7 @@ Public Class inv_payvoucherdtl_list
     End Sub
     Private Sub ReadyAdd2()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_VenPO_Get_droplist", objConnection)
@@ -325,7 +325,7 @@ Public Class inv_payvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
@@ -395,7 +395,7 @@ Public Class inv_payvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid2.DataKeys(DataGrid2.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherPO_Get", objConnection)
@@ -450,7 +450,7 @@ Public Class inv_payvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
@@ -520,7 +520,7 @@ Public Class inv_payvoucherdtl_list
         Dim strKeyFieldValue As String = DataGrid2.DataKeys(DataGrid2.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherPO_Get", objConnection)
@@ -574,7 +574,7 @@ Public Class inv_payvoucherdtl_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Save", objConnection)
@@ -628,7 +628,7 @@ Public Class inv_payvoucherdtl_list
         SaveInput2 = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherPO_Save", objConnection)
@@ -680,7 +680,7 @@ Public Class inv_payvoucherdtl_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Validate", objConnection)
@@ -714,7 +714,7 @@ Public Class inv_payvoucherdtl_list
         ValidateInput2 = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherPO_Validate", objConnection)
@@ -1369,7 +1369,7 @@ Public Class inv_payvoucherdtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Get", objConnection)
@@ -1479,7 +1479,7 @@ Public Class inv_payvoucherdtl_list
             Response.Write("<script language=""javascript"">alert('Cannot Proceed! AP is not yet balance!');</script>")
 
         Else
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_PayVoucherDTL_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.Parameters.Add("@pv_id", lblPVID.Text)
@@ -1573,7 +1573,7 @@ Public Class inv_payvoucherdtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Validate", objConnection)
@@ -1609,7 +1609,7 @@ Public Class inv_payvoucherdtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucher_Save", objConnection)
@@ -1682,7 +1682,7 @@ Public Class inv_payvoucherdtl_list
         Dim SaveInput As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PayVoucherReplicate_Save", objConnection)
@@ -1734,7 +1734,7 @@ Public Class inv_payvoucherdtl_list
         Refresh_AmountToPay()
     End Sub
     Private Sub Refresh_AmountToPay()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Inv_PRequests_Get", objConnection)
@@ -1756,7 +1756,7 @@ Public Class inv_payvoucherdtl_list
     End Sub
 
     Private Sub txtSONo_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSONo.TextChanged
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Inv_PayVoucher_SONoGet", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -1782,7 +1782,7 @@ Public Class inv_payvoucherdtl_list
 
     Private Sub chbIsCustomer_CheckedChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles chbIsCustomer.CheckedChanged
         If chbIsCustomer.Checked = True Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)
@@ -1802,7 +1802,7 @@ Public Class inv_payvoucherdtl_list
 
             objConnection.Close()
         Else
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             Dim objCommand As New SqlCommand("Ref_CostCenter_Get_droplist", objConnection)

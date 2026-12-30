@@ -577,6 +577,21 @@
                 if (e.keyCode == 118) { $("#btnVoidImg").click(); } 		//F7
             });
 
+            // One press of New (F2) makes one new sale. New posts the page and
+            // the next sale takes a moment to open; pressing again in that
+            // moment used to post a second time and create a second, empty
+            // sale. The server now catches that too (This_Class.POS_BlankNewSale);
+            // this keeps the second post from being sent at all.
+            var newSaleInFlight = false;
+            $("#btnNewRecordImg").on("click", function () {
+                if (newSaleInFlight) { return false; }
+                newSaleInFlight = true;
+            });
+            // Back to this page from the browser cache: allow New again.
+            $(window).on("pageshow", function (e) {
+                if (e.originalEvent && e.originalEvent.persisted) { newSaleInFlight = false; }
+            });
+
             $(document).ready(function () {
                 $(".cards").hide();
                 $(".epay").hide();

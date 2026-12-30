@@ -108,7 +108,7 @@ Public Class sys_my_profile
     Private Sub ReadyEdit()        
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_User_Get", objConnection)
@@ -162,7 +162,7 @@ Public Class sys_my_profile
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_User_Save", objConnection)
@@ -273,7 +273,7 @@ Handles MyBase.Load
                 panelAuthorizedBy.Visible = False
             End If
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
             Dim objCommand As New SqlCommand("Sys_User_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -340,7 +340,7 @@ Handles MyBase.Load
 
                     Try
 
-                        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+                        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
                         Dim objCommand As New SqlCommand("Sys_User_Save", objConnection)
                         objCommand.CommandType = CommandType.StoredProcedure
                         objCommand.Parameters.Add("@FormAction", "UploadEsign")
@@ -406,7 +406,7 @@ Handles MyBase.Load
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Sys_User_Validate", objConnection)

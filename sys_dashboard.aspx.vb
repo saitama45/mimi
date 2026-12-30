@@ -308,7 +308,7 @@ Public Class sys_dashboard
         LoadBoxes()
     End Sub
     Private Function LoadYear()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_NearExpiryYear_Get_droplist", objConnection)
@@ -326,7 +326,7 @@ Public Class sys_dashboard
         objConnection.Close()
     End Function
     Private Function LoadCompany()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Company_Get_droplist", objConnection)
@@ -349,7 +349,7 @@ Public Class sys_dashboard
     End Function
     Private Function LoadDash()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("dash_sales_ytd_target", objConnection)
@@ -411,7 +411,7 @@ Public Class sys_dashboard
     Private Function LoadBoxes()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("dash_Boxes_Get", objConnection)

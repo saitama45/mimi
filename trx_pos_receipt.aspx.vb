@@ -133,7 +133,7 @@ Public Class trx_pos_receipt
                 Exit Sub
             End If
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")
@@ -309,7 +309,7 @@ Handles dgList.ItemCreated
         Dim strPrintedOn As String = ""
 
         If Integer.TryParse(Trim(Request("id")), intIssID) Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_POSReceipt_Print", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

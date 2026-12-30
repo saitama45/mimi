@@ -162,7 +162,7 @@ Public Class inv_paiddtl_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaidDTL_Get", objConnection)
@@ -441,7 +441,7 @@ Public Class inv_paiddtl_list
     End Sub
     Private Sub GridBind()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -463,7 +463,7 @@ Public Class inv_paiddtl_list
         objConnection.Close()
     End Sub
     Private Sub LoadGrid()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -525,7 +525,7 @@ Public Class inv_paiddtl_list
         objConnection.Close()
     End Sub
     Private Function SaveAmount()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_PaidDTL_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -614,7 +614,7 @@ Public Class inv_paiddtl_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Validate", objConnection)
@@ -655,7 +655,7 @@ Public Class inv_paiddtl_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_PaymentDTL_Save", objConnection)
@@ -839,7 +839,7 @@ Public Class inv_paiddtl_list
         RefreshCustomer()
     End Sub
     Private Function RefreshCustomer()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_CustomerCompany_Get_droplist", objConnection)
@@ -856,7 +856,7 @@ Public Class inv_paiddtl_list
         objConnection.Close()
     End Function
     Private Function UpdatePayment()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_PaidDTL_Update", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

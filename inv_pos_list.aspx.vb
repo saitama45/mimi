@@ -218,7 +218,7 @@ Public Class inv_pos_list
     Sub GridBind()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -247,7 +247,7 @@ Public Class inv_pos_list
     End Sub
     Private Sub Refresh_PageTotal()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProcPageCount, objConnection)
@@ -292,7 +292,7 @@ Public Class inv_pos_list
     End Sub
     Private Sub Refresh_NextPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -326,7 +326,7 @@ Public Class inv_pos_list
     End Sub
     Private Sub Refresh_PrevPage()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -355,7 +355,7 @@ Public Class inv_pos_list
     End Sub
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -393,7 +393,7 @@ Public Class inv_pos_list
             panelPaginations.Visible = True
         Else
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -431,75 +431,80 @@ Public Class inv_pos_list
     Private Sub btnAddRecord_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) _
         Handles btnAddRecord.Click
 
-        Dim SaveNewHeader As String = "ok"
+        ' A second click while the first is still loading opens the sale the
+        ' first click created (This_Class.POS_BlankNewSale).
+        Dim intSaleID As Integer = This_Class.POS_BlankNewSale()
 
-        'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        If intSaleID = 0 Then
+            Dim SaveNewHeader As String = "ok"
 
-        'the stored procedure and parameters
-        Dim objCommand As New SqlCommand("Inv_Issuance_Save", objConnection)
-        objCommand.CommandType = CommandType.StoredProcedure
-        objCommand.Parameters.Add("@FormAction", "Add")
-        objCommand.Parameters.Add("@id", 0)
-        objCommand.Parameters.Add("@delivery_date", "1/1/1999")
-        objCommand.Parameters.Add("@invoice_no", Nothing)
-        objCommand.Parameters.Add("@si_date", "1/1/1999")
-        objCommand.Parameters.Add("@customer", "Walk_in")
-        objCommand.Parameters.Add("@discount", 0)
-        objCommand.Parameters.Add("@terms", 0)
-        objCommand.Parameters.Add("@note", "")
-        objCommand.Parameters.Add("@Session_fullname", Session("Fullname"))
+            'the connection
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
-        'the returned new id 
-        Dim objNewID As New SqlParameter("@newID", SqlDbType.Int)
-        objCommand.Parameters.Add(objNewID)
-        objNewID.Direction = ParameterDirection.Output
+            'the stored procedure and parameters
+            Dim objCommand As New SqlCommand("Inv_Issuance_Save", objConnection)
+            objCommand.CommandType = CommandType.StoredProcedure
+            objCommand.Parameters.Add("@FormAction", "Add")
+            objCommand.Parameters.Add("@id", 0)
+            objCommand.Parameters.Add("@delivery_date", "1/1/1999")
+            objCommand.Parameters.Add("@invoice_no", Nothing)
+            objCommand.Parameters.Add("@si_date", "1/1/1999")
+            objCommand.Parameters.Add("@customer", "Walk_in")
+            objCommand.Parameters.Add("@discount", 0)
+            objCommand.Parameters.Add("@terms", 0)
+            objCommand.Parameters.Add("@note", "")
+            objCommand.Parameters.Add("@Session_fullname", Session("Fullname"))
 
-        Try
-            'open the connection and execute the query 
-            objConnection.Open()
-            objCommand.ExecuteNonQuery()
+            'the returned new id
+            Dim objNewID As New SqlParameter("@newID", SqlDbType.Int)
+            objCommand.Parameters.Add(objNewID)
+            objNewID.Direction = ParameterDirection.Output
 
+            Try
+                'open the connection and execute the query
+                objConnection.Open()
+                objCommand.ExecuteNonQuery()
 
-            'save to audit trail 
-            Sys_Class.SaveToAuditTrail(Session("username"), _
-                                        txtFormAction.Text, _
-                                        strSubMenuName, _
-                                        "Ref# " + lblID.Text + " > SODate: " + calSIDate.SelectedDate + " > Customer: " + ddlClient.SelectedValue + " > Terms: " + "0" + " > Discount: " + "0" + " > Note: " + "", _
-                                        objNewID.Value, _
-                                        0)
+                ' The sale this call created. It used to be looked up afterwards
+                ' with Inv_Issuance_GetID, which returns the newest sale in the
+                ' whole database: with two tills saving at the same moment, the
+                ' cashier could land on the other till's sale.
+                intSaleID = CInt(objNewID.Value)
 
-            Session("objNewID") = objNewID.Value
+                'save to audit trail
+                Sys_Class.SaveToAuditTrail(Session("username"), _
+                                            txtFormAction.Text, _
+                                            strSubMenuName, _
+                                            "Ref# " + lblID.Text + " > SODate: " + calSIDate.SelectedDate + " > Customer: " + ddlClient.SelectedValue + " > Terms: " + "0" + " > Discount: " + "0" + " > Note: " + "", _
+                                            objNewID.Value, _
+                                            0)
 
-        Catch ex As Exception
-            'in case of error
-            SaveNewHeader = "There was an error while saving record(s).<br>Please report the ff.:<br> " & ex.ToString
+                Session("objNewID") = objNewID.Value
 
-        Finally
+            Catch ex As Exception
+                'in case of error
+                SaveNewHeader = "There was an error while saving record(s).<br>Please report the ff.:<br> " & ex.ToString
 
-            objConnection.Close()
+            Finally
 
-        End Try
+                objConnection.Close()
 
-        'the stored procedure and parameters
-        objCommand = New SqlCommand("Inv_Issuance_GetID", objConnection)
-        objCommand.CommandType = CommandType.StoredProcedure
-        objCommand.Parameters.Add("@id", 0)
-        objCommand.Parameters.Add("@Session_username", Session("username"))
+            End Try
 
-        'open the connection and execute the reader 
-        objConnection.Open()
-        Dim objReader As SqlDataReader = objCommand.ExecuteReader
+            If intSaleID = 0 Then
+                ' No sale was created: say so here instead of opening some
+                ' other sale.
+                panelSuccess.Visible = False
+                panelInfo.Visible = True
+                lblValidate.Visible = True
+                lblValidate.Text = SaveNewHeader
+                Exit Sub
+            End If
 
-        'read and fill the boxes
-        objReader.Read()
+            This_Class.POS_RememberNewSale(intSaleID)
+        End If
 
-        Dim issuance_id As String = Trim(objReader("id"))
-
-        objReader.Close()
-        objConnection.Close()
-
-        Response.Redirect("inv_pos_dtl?&id=" & issuance_id & "&sys_table=" & "inv_issuances_list")
+        Response.Redirect("inv_pos_dtl?&id=" & intSaleID & "&sys_table=" & "inv_issuances_list")
 
     End Sub
 
@@ -511,7 +516,7 @@ Public Class inv_pos_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
@@ -608,7 +613,7 @@ Public Class inv_pos_list
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Save", objConnection)
@@ -677,7 +682,7 @@ Public Class inv_pos_list
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_Issuance_Validate", objConnection)
@@ -705,7 +710,7 @@ Public Class inv_pos_list
 
     Private Function Refresh_Boxes()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_POSBox_Get", objConnection)
@@ -844,7 +849,7 @@ Public Class inv_pos_list
     End Sub
 
     Private Sub Refresh_CurrentTerms()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Clients_Get", objConnection)

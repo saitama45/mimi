@@ -232,7 +232,7 @@ Public Class inv_stockanalysis_list
 
     End Sub
     Private Function LoadCompanies()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Company_Get_droplist", objConnection)

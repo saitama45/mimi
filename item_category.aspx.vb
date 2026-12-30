@@ -49,7 +49,7 @@ Public Class item_category
                                lblTotalItemSRP, _
                                lblTotalItemCount)
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand("Ref_Categories_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -178,7 +178,7 @@ Public Class item_category
 
     End Sub
     Private Sub Refresh_NextPage()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsCategory_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -248,7 +248,7 @@ Public Class item_category
 
     End Sub
     Private Sub Refresh_PrevPage()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsCategory_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -324,7 +324,7 @@ Public Class item_category
     End Sub
 
     Private Sub txtCurrentPage_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtCurrentPage.TextChanged
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsCategory_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

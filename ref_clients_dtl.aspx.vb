@@ -250,7 +250,7 @@ Public Class ref_clients_dtl
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Clients_Get", objConnection)
@@ -501,7 +501,7 @@ Public Class ref_clients_dtl
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Clients_Validate", objConnection)
@@ -538,7 +538,7 @@ Public Class ref_clients_dtl
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Clients_Save", objConnection)
@@ -675,7 +675,7 @@ Public Class ref_clients_dtl
 
     End Sub
     Private Sub LoadCustomerItemGrid()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc2, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -792,7 +792,7 @@ Public Class ref_clients_dtl
 
         txtItemSRP.Text = 0
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         Dim objCommand As New SqlCommand("Ref_Items_Get_droplist", objConnection)
@@ -874,7 +874,7 @@ Public Class ref_clients_dtl
         ValidateInput2 = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_ClientsItem_Validate", objConnection)
@@ -902,7 +902,7 @@ Public Class ref_clients_dtl
     Private Function SaveInput2()
         SaveInput2 = "ok"
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_ClientsItem_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -975,7 +975,7 @@ Public Class ref_clients_dtl
         panelSuccess.Visible = False
         panelInfo.Visible = False
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_Items_GetID", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

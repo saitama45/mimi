@@ -184,7 +184,7 @@ Public Class ref_safetylevelitems_list
 
     End Sub
     Private Sub LoadGrid()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -242,7 +242,7 @@ Public Class ref_safetylevelitems_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Warehouse_Get", objConnection)
@@ -280,7 +280,7 @@ Public Class ref_safetylevelitems_list
 
     Private Sub btnCreateDR_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCreateDR.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_StockAnalysisCreateDR_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -314,7 +314,7 @@ Public Class ref_safetylevelitems_list
     
 
     Private Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_SafetyLevelItems_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

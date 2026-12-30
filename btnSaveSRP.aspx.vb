@@ -58,7 +58,7 @@ Public Class btnSaveSRP
     Private Function btnSaveBarcodeItemClick()
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Inv_POSDtl_Save", objConnection)
@@ -95,7 +95,7 @@ Public Class btnSaveSRP
         End Try
     End Function
     Private Function btnSaveSRPClicked()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_ClientsItem_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -125,7 +125,7 @@ Public Class btnSaveSRP
         End Try
     End Function
     Private Function SaveAmount()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_PaidDTL_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

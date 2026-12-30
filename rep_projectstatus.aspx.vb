@@ -199,7 +199,7 @@ Public Class rep_projectstatus
             calDateTo.SelectedDate = Date.UtcNow.AddHours(8).ToShortDateString()
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Main Client
@@ -229,7 +229,7 @@ Public Class rep_projectstatus
     Private Function TriggerStatus()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Rep_ProjectTasks_Delayed", objConnection)
@@ -251,7 +251,7 @@ Public Class rep_projectstatus
     End Function
     Private Function Refresh_Boxes()
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Rep_ProjectStatus_Get", objConnection)
@@ -307,7 +307,7 @@ Public Class rep_projectstatus
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -403,7 +403,7 @@ Public Class rep_projectstatus
         Next
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

@@ -59,7 +59,7 @@ Public Class cart
                             lblTotalItemSRP, _
                             lblTotalItemCount)
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsCount_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

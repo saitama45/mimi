@@ -11,7 +11,7 @@ Public Class This_Class
 
     Public Shared Sub DisplayProduct_byID(ByVal ProductCode As String, ByVal imgObject As Image)
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("mas_product_get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@id", ProductCode)
@@ -135,7 +135,7 @@ Public Class This_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
         'the stored proc
         Dim objCommand As New SqlCommand("Mas_Product_Search", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -171,7 +171,7 @@ Public Class This_Class
         Dim strPostMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -285,7 +285,7 @@ Public Class This_Class
         Dim strCancelMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -352,7 +352,7 @@ Public Class This_Class
         Dim strCancelMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -466,7 +466,7 @@ Public Class This_Class
         Dim strMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         '********** Validation # 1 **************
@@ -533,7 +533,7 @@ Public Class This_Class
         Dim strPostMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -651,7 +651,7 @@ Public Class This_Class
         Dim strPostMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -726,7 +726,7 @@ Public Class This_Class
         Dim strUnpostMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -795,7 +795,7 @@ Public Class This_Class
         Dim strPostMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
 
@@ -867,7 +867,7 @@ Public Class This_Class
         Dim strMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         '********** Validation # 1 **************
@@ -937,7 +937,7 @@ Public Class This_Class
         Dim strMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         '********** Validation # 1 **************
@@ -1005,7 +1005,7 @@ Public Class This_Class
         Dim strMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         '********** Validation # 1 **************
@@ -1071,7 +1071,7 @@ Public Class This_Class
         Dim strMessage As String = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
 
         '********** Validation # 1 **************
@@ -1124,6 +1124,57 @@ Public Class This_Class
 
         GoReturn_IS = strMessage
     End Function
+
+    ' ---- POS: one sale per press of New (F2) ------------------------------
+    '
+    ' Pressing New again while the first press was still loading posted the
+    ' page twice, and each post created its own sale: the first one stayed
+    ' empty and ON PROCESS for good. From 2026-12-13 to 2026-12-30 that was
+    ' 5,433 sales on production, 4,922 of them created in the same minute as
+    ' the next one.
+    '
+    ' Both posts come from the same browser, so they share one session, and
+    ' ASP.NET runs the requests of one session one at a time. The second post
+    ' therefore always finds what the first one remembered here: the sale it
+    ' created. If that sale is still blank, the page opens it again instead of
+    ' creating another one. Used by inv_pos_dtl (New / F2) and inv_pos_list
+    ' (New Record).
+    Private Const POSNewSaleKey As String = "POS_NewSaleID"
+
+    ' The sale this browser's last New created, if it is still blank (see
+    ' Inv_POSBlankSale_Get, db/pos_new_sale.sql); 0 otherwise. Never fails:
+    ' if the check cannot run, the caller creates a new sale as before.
+    Public Shared Function POS_BlankNewSale() As Integer
+        Dim objSession As HttpSessionState = HttpContext.Current.Session
+        Dim objLastID As Object = objSession(POSNewSaleKey)
+        Dim objFullname As Object = objSession("Fullname")
+        If objLastID Is Nothing OrElse objFullname Is Nothing Then
+            Return 0
+        End If
+
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
+        Try
+            Dim objCommand As New SqlCommand("Inv_POSBlankSale_Get", objConnection)
+            objCommand.CommandType = CommandType.StoredProcedure
+            objCommand.Parameters.Add("@id", SqlDbType.Int).Value = CInt(objLastID)
+            objCommand.Parameters.Add("@Session_fullname", SqlDbType.NVarChar, -1).Value = CStr(objFullname)
+            objConnection.Open()
+            Dim objResult As Object = objCommand.ExecuteScalar()
+            If objResult Is Nothing OrElse IsDBNull(objResult) Then
+                Return 0
+            End If
+            Return CInt(objResult)
+        Catch ex As Exception
+            Return 0
+        Finally
+            objConnection.Close()
+        End Try
+    End Function
+
+    ' Remember the sale New just created, for POS_BlankNewSale.
+    Public Shared Sub POS_RememberNewSale(ByVal intID As Integer)
+        HttpContext.Current.Session(POSNewSaleKey) = intID
+    End Sub
 
 End Class
 

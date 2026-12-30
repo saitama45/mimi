@@ -209,7 +209,7 @@ Public Class rep_net_sales
             lstAccountName.Visible = True
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Categories
@@ -403,7 +403,7 @@ Public Class rep_net_sales
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As SqlCommand = GetCommandBySelectedValue(objConnection)
 
         If Not objCommand Is Nothing Then
@@ -471,7 +471,7 @@ Public Class rep_net_sales
 
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As SqlCommand = GetCommandBySelectedValue(objConnection)
 
         If Not objCommand Is Nothing Then

@@ -196,7 +196,7 @@ Public Class sys_mobilemenu
             Response.Redirect("sys_errorpage")
         End If
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Sys_Menu_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@Sys_Group", Session("group"))

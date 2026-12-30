@@ -74,7 +74,7 @@ Public Class trx_si_form_ecpack
 
             GridBind()
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand("Inv_Issuance_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")
@@ -232,7 +232,7 @@ Public Class trx_si_form_ecpack
     Sub GridBind()
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Rep_SIDatagrid_Fixus", objConnection)

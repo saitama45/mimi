@@ -195,7 +195,7 @@ Public Class rep_account_receivables
             calDateTo.SelectedDate = DateTime.UtcNow.AddHours(8)
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Categories
@@ -262,7 +262,7 @@ Public Class rep_account_receivables
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand
 
@@ -358,7 +358,7 @@ Public Class rep_account_receivables
 
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand
 
         If lstARBy.SelectedValue = "DetPerAccountName" Then

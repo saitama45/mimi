@@ -209,7 +209,7 @@ Public Class trx_expenses_approval
         SaveInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Trx_ExpensesApproval_Save", objConnection)
@@ -263,7 +263,7 @@ Public Class trx_expenses_approval
         ValidateInput = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Trx_ExpensesApproval_Validate", objConnection)
@@ -576,7 +576,7 @@ Public Class trx_expenses_approval
         If e.CommandName = "Approve" Then
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand("Trx_Expenses_Get", objConnection)
@@ -627,7 +627,7 @@ Public Class trx_expenses_approval
         ElseIf e.CommandName = "Cancel" Then
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand("Trx_Expenses_Get", objConnection)

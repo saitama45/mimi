@@ -182,7 +182,7 @@ Public Class inv_stockanalysisitems_list
 
     End Sub
     Private Sub LoadGrid()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -258,7 +258,7 @@ Public Class inv_stockanalysisitems_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Warehouse_Get", objConnection)
@@ -297,7 +297,7 @@ Public Class inv_stockanalysisitems_list
 
     Private Sub btnCreateDR_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCreateDR.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_StockAnalysisCreateDR_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -331,7 +331,7 @@ Public Class inv_stockanalysisitems_list
         panelDRMessage.Visible = True
     End Sub
     Private Sub LoadRefNo()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Inv_Issuance_GetID", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

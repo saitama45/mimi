@@ -194,7 +194,7 @@ Public Class rep_financial_status
             calDateTo.SelectedDate = Now
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Categories
@@ -269,7 +269,7 @@ Public Class rep_financial_status
 
         btnDownload.Visible = True
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand
 
@@ -366,7 +366,7 @@ Public Class rep_financial_status
 
         dgList.SelectedIndex = -1
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand
 
         objCommand = New SqlCommand(strStoredProc, objConnection)

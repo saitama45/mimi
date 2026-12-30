@@ -79,7 +79,7 @@ Public Class inv_dritems_printamort
 
             lblPrintedOn.Text = Date.UtcNow.AddHours(8)
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand(strStoredProc, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")

@@ -196,7 +196,7 @@ Public Class ref_picitems_list
         Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_PicItems_Get", objConnection)
@@ -223,7 +223,7 @@ Public Class ref_picitems_list
 
     Private Sub LoadImage()
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         objConnection.Open()
         Dim objCommand As New SqlCommand("Ref_PicItems_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -257,7 +257,7 @@ Public Class ref_picitems_list
 
         If txtFormAction.Text = "Add" Then
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
             Dim objCommand As New SqlCommand("Ref_PicItemsTotalCount_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -289,7 +289,7 @@ Public Class ref_picitems_list
             FileUpload.PostedFile.SaveAs(csvPath)
 
             'the connection 
-            objConnection = New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            objConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             objCommand = New SqlCommand("Ref_PicItems_Save", objConnection)
@@ -337,7 +337,7 @@ Public Class ref_picitems_list
 
         If txtFormAction.Text = "Delete" Then
             'the connection 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand("Ref_PicItems_Get", objConnection)
@@ -411,7 +411,7 @@ Public Class ref_picitems_list
         Dim FileName As String = System.IO.Path.GetFileName(FileUpload.PostedFile.FileName)
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_PicItems_Validate", objConnection)
@@ -841,7 +841,7 @@ Public Class ref_picitems_list
         'retrieve and fill in the panel headed labels 
 
         'connection
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Items_Get", objConnection)
@@ -1016,7 +1016,7 @@ Public Class ref_picitems_list
         ValidateHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Items_Validate", objConnection)
@@ -1051,7 +1051,7 @@ Public Class ref_picitems_list
         SaveHeader = "ok"
 
         'the connection 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         'the stored procedure and parameters
         Dim objCommand As New SqlCommand("Ref_Items_Save", objConnection)
@@ -1329,7 +1329,7 @@ Public Class ref_picitems_list
             Dim strKeyFieldValue As String = DataGrid.DataKeys(DataGrid.SelectedIndex)
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             'the stored procedure and parameters
             Dim objCommand As New SqlCommand("Ref_PicItems_Get", objConnection)

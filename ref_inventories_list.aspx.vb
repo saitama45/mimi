@@ -238,7 +238,7 @@ Public Class ref_inventories_list
             lblCompany.Text = Session("company_code")
 
             'connection
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             objConnection.Open()
 
             'get the list of Categories
@@ -360,7 +360,7 @@ Public Class ref_inventories_list
         btnDownload.Visible = True
 
         If lstInvRep.SelectedValue = "SOH" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand(strStoredProc2, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -383,7 +383,7 @@ Public Class ref_inventories_list
             objConnection.Close()
 
         ElseIf lstInvRep.SelectedValue = "NearExpiry" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand(strStoredProc3, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -406,7 +406,7 @@ Public Class ref_inventories_list
             objConnection.Close()
 
         ElseIf lstInvRep.SelectedValue = "SerialSOH" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand(strStoredProc4, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -477,7 +477,7 @@ Public Class ref_inventories_list
         DataGrid.SelectedIndex = -1
 
         If lstInvRep.SelectedValue = "SOH" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
             Dim objCommand As New SqlCommand(strStoredProc2, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
             objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")
@@ -499,7 +499,7 @@ Public Class ref_inventories_list
             objConnection.Close()
 
         ElseIf lstInvRep.SelectedValue = "NearExpiry" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand(strStoredProc3, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -522,7 +522,7 @@ Public Class ref_inventories_list
             objConnection.Close()
 
         ElseIf lstInvRep.SelectedValue = "SerialSOH" Then
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand(strStoredProc4, objConnection)
             objCommand.CommandType = CommandType.StoredProcedure

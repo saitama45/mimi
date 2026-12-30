@@ -164,7 +164,7 @@ Public Class sys_reports
     End Sub
 
     Private Sub LoadReports()
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("sys_reports_get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

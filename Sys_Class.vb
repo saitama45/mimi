@@ -7,13 +7,73 @@ Imports System.Text.RegularExpressions
 Public Class Sys_Class
     Inherits System.Web.UI.Page
 
+    'Every page opens its connections through here, so that the end of the
+    'request (Application_EndRequest in Global.asax) can close any the page
+    'left open.
+    '
+    'Why: pages open a connection, run their commands and call Close() at the
+    'end, with no Try/Finally. Whenever something in between throws - every
+    'page does when its session is gone, see Sys_ExpiredPage - Close() never
+    'runs and the connection stays checked out of the pool until the garbage
+    'collector happens to finalize it. After 100 of those (the pool's size)
+    'every page waits for a free connection, for up to the connection
+    'string's Timeout, which is 10800 s: the POS "loads forever" and
+    'Cloudflare shows "A timeout occurred" after 100 s. Reproduced on
+    '2026-12-30: 100 crashed requests, then even sys_login hung.
+    Private Const RequestConnectionsKey As String = "Sys_Class.RequestConnections"
+
+    Public Shared Function NewConnection(Optional ByVal strConnection As String = Nothing) As SqlConnection
+        If strConnection Is Nothing Then
+            strConnection = ConfigurationSettings.AppSettings("appConn")
+        End If
+
+        Dim objConnection As New SqlConnection(strConnection)
+
+        Dim objContext As HttpContext = HttpContext.Current
+        If Not objContext Is Nothing Then
+            Dim aConnections As ArrayList = TryCast(objContext.Items(RequestConnectionsKey), ArrayList)
+            If aConnections Is Nothing Then
+                aConnections = New ArrayList
+                objContext.Items(RequestConnectionsKey) = aConnections
+            End If
+            aConnections.Add(objConnection)
+        End If
+
+        Return objConnection
+    End Function
+
+    'Returns every connection this request opened to the pool. Closing one that
+    'is already closed does nothing, so pages that clean up after themselves
+    'are not affected.
+    Public Shared Sub CloseRequestConnections()
+        Dim objContext As HttpContext = HttpContext.Current
+        If objContext Is Nothing Then
+            Exit Sub
+        End If
+
+        Dim aConnections As ArrayList = TryCast(objContext.Items(RequestConnectionsKey), ArrayList)
+        If aConnections Is Nothing Then
+            Exit Sub
+        End If
+
+        For Each objConnection As SqlConnection In aConnections
+            Try
+                objConnection.Close()
+            Catch
+                'closing is best effort; a broken connection is discarded by the pool
+            End Try
+        Next
+
+        aConnections.Clear()
+    End Sub
+
     Public Shared Sub TopMenu(ByVal lblCompanyName As Label,
                               ByVal TopMenuCategories As HtmlGenericControl,
                               ByVal sessionNoLoginClient_Cookie As String,
                               ByVal lblTotalItemSRP As Label,
                               ByVal lblTotalItemCount As Label)
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Ref_Categories_Get", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
@@ -117,7 +177,7 @@ Public Class Sys_Class
             lblCompanyName.InnerHtml = htmlCompanyName
         End If
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Sys_Menu_Get", objConnection)
         objCommand.CommandTimeout = ConfigurationSettings.AppSettings("QueryTimeout")
         objCommand.CommandType = CommandType.StoredProcedure
@@ -501,7 +561,7 @@ Public Class Sys_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
 
         'the stored proc
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -618,7 +678,7 @@ Public Class Sys_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
 
         'the stored proc
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -734,7 +794,7 @@ Public Class Sys_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
 
         'the stored proc
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -852,7 +912,7 @@ Public Class Sys_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
 
         'the stored proc
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -972,7 +1032,7 @@ Public Class Sys_Class
 
         'the connection 
         Dim strConnection As String = ConfigurationSettings.AppSettings("appConn")
-        Dim objConnection As New SqlConnection(strConnection)
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection(strConnection)
 
         'the stored proc
         Dim objCommand As New SqlCommand(strStoredProc, objConnection)
@@ -1075,7 +1135,7 @@ Public Class Sys_Class
                                     ByVal intDTL_ID As Integer)
         'saves to audit trail
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Sys_Audit_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@Sys_User", strSys_User)
@@ -1097,7 +1157,7 @@ Public Class Sys_Class
                                     ByVal intDTL_ID As Integer)
         'saves to audit trail
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Sys_Audit_MultiSave", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@Sys_User", strSys_User)
@@ -2042,7 +2102,7 @@ Public Class Sys_Class
                                     ByVal intOB_ID)
         'saves to audit trail
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
         Dim objCommand As New SqlCommand("Sys_Audit_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure
         objCommand.Parameters.Add("@Sys_User", strSys_User)

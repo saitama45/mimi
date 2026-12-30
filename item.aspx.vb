@@ -58,7 +58,7 @@ Public Class item
 
             RefreshAddToCartCount()
 
-            Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+            Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
             Dim objCommand As New SqlCommand("Web_ItemsCode_Get", objConnection)
             objCommand.CommandType = CommandType.StoredProcedure
@@ -125,7 +125,7 @@ Public Class item
 
     Private Sub btnAddToCart_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAddToCart.Click
 
-        Dim objConnection As New SqlConnection(ConfigurationSettings.AppSettings("appConn"))
+        Dim objConnection As SqlConnection = Sys_Class.NewConnection()
 
         Dim objCommand As New SqlCommand("Web_ItemsAddToCart_Save", objConnection)
         objCommand.CommandType = CommandType.StoredProcedure

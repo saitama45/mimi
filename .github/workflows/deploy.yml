@@ -9,6 +9,7 @@ name: Deploy to production
 #   WEBDEPLOY_SITE      the site name
 #   WEBDEPLOY_USERNAME  the Web Deploy user
 #   WEBDEPLOY_PASSWORD  the Web Deploy password
+#   SITE_URL            the site's public address, e.g. https://example.com (for the warm-up)
 on:
   push:
     branches:
@@ -44,3 +45,11 @@ jobs:
           WEBDEPLOY_USERNAME: ${{ secrets.WEBDEPLOY_USERNAME }}
           WEBDEPLOY_PASSWORD: ${{ secrets.WEBDEPLOY_PASSWORD }}
         run: .github/scripts/deploy.ps1 -Release "$env:RUNNER_TEMP\release"
+
+      # The restarted site compiles every page on its first request, which takes over
+      # a minute; ask for the pages now so that no cashier gets a timeout (error 524).
+      - name: Warm up the site
+        shell: pwsh
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: .github/scripts/warmup.ps1
